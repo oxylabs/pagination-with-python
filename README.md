@@ -23,6 +23,25 @@ This article covers everything you need to know about dealing with pagination us
   - [Handling Sites with JSON Response](#handling-sites-with-json-response)
   - [Handling Sites with HTML Response](#handling-sites-with-html-response)
 - [Pagination With Load More Button](#pagination-with-load-more-button)
+- [What is pagination with Python?](#what-is-pagination-with-python)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is pagination with Python?
+
+Pagination is how a site spreads a long list across several pages, and handling it is usually the
+difference between collecting the first 20 results and collecting all of them. In Python the work
+is not the HTTP request but working out how the site advances — and sites do it in at least four
+different ways.
+
+This repository covers each in turn: a Next button, numbered pages with no Next, infinite scroll
+backed by a JSON endpoint, infinite scroll that returns HTML, and a Load more button. The approach
+differs by type. Where scrolling is backed by a JSON endpoint you can often call that endpoint
+directly and skip the browser entirely, which is both faster and less fragile than driving the
+page.
 
 ## Introduction
 
@@ -295,3 +314,56 @@ while True:
 
 ```
 
+## Practical use cases
+
+| Use case | What the technique gives you |
+| --- | --- |
+| Full catalogue collection | Every page of a product or search listing, rather than the first screen |
+| Search result harvesting | Complete result sets from sites that page their output |
+| Infinite scroll handling | The underlying endpoint behind a scrolling feed, instead of simulated scrolls |
+| Resumable crawls | Page state kept, so a long collection can stop and restart without losing its place |
+| Deduplication | A record of what each page returned, which is how repeats and gaps are caught |
+| Rate control | A predictable request pattern, so a long walk can be paced rather than bursted |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=pagination-with-python&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### How do I know which pagination type a site uses?
+
+Look at what changes when you advance: a URL parameter means numbered paging, a network call on scroll means an underlying endpoint, and a button that adds rows without a navigation means Load more. The browser's network tab answers this in about a minute.
+
+### Should I use a browser for infinite scroll?
+
+Often you do not need to. If scrolling triggers a JSON request, call that endpoint directly with its page or offset parameter — it is faster and less brittle than driving a real browser.
+
+### How do I know when to stop?
+
+Stop on an explicit signal rather than a fixed page count: an empty result set, a missing Next link, or a repeat of the previous page. Sites that loop back to page one will otherwise keep you going indefinitely.
+
+### Why do I get duplicate results across pages?
+
+Usually because the list is re-sorted between requests, so items shift across page boundaries. De-duplicate on a stable item ID rather than on position.
+
+### Do I need proxies for this?
+
+Not for a handful of pages. For large or repeated collections, [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=pagination-with-python&groupid=877) or [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=pagination-with-python&groupid=877) handle the request volume so your paging logic does not have to.
+
+## Learn more
+
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=pagination-with-python&groupid=877) — for larger or repeated collection runs
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=pagination-with-python&groupid=877) — rendering, retries and proxy selection handled for you
+- [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=pagination-with-python&groupid=877) — parameters, sources and response formats
+- [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=pagination-with-python&groupid=877) — credentials, usage and live chat
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=pagination-with-python&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
